@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>投稿できない理由、診断します | 野のか</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;700&family=Noto+Serif+JP:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green-deep: #3a5228;
+      --green-sage: #688057;
+      --green-light: #a5bc92;
+      --cream: #f7f2e9;
+      --parchment: #ede5d2;
+      --text: #4a3728;
+      --text-light: #7a6a5a;
+      --terracotta: #c4714a;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--cream);
+      color: var(--text);
+      font-family: 'Noto Serif JP', serif;
+      line-height: 1.8;
+      min-height: 100vh;
+    }
+
+    /* ヘッダー */
+    .site-header {
+      text-align: center;
+      padding: 28px 24px 20px;
+      border-bottom: 1px solid var(--parchment);
+    }
+    .logo {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 13px;
+      letter-spacing: 0.25em;
+      color: var(--green-sage);
+      font-weight: 400;
+    }
+
+    /* ヒーローセクション */
+    .hero {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 60px 28px 48px;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.3em;
+      color: var(--green-sage);
+      margin-bottom: 28px;
+      display: block;
+    }
+
+    .hero-title {
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(26px, 6vw, 40px);
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--green-deep);
+      margin-bottom: 28px;
+    }
+
+    .hero-title em {
+      font-style: normal;
+      display: block;
+      font-size: 0.7em;
+      color: var(--green-sage);
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+
+    .hero-divider {
+      width: 40px;
+      height: 1px;
+      background: var(--green-light);
+      margin: 28px auto;
+    }
+
+    .hero-lead {
+      font-size: 14px;
+      color: var(--text-light);
+      line-height: 2.2;
+      text-align: left;
+    }
+
+    .hero-lead p {
+      margin-bottom: 1em;
+    }
+
+    /* タイプ紹介 */
+    .types-preview {
+      background: var(--parchment);
+      padding: 40px 28px;
+      margin: 0;
+    }
+
+    .types-preview-inner {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      color: var(--green-sage);
+      display: block;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .types-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .type-card {
+      background: var(--cream);
+      border-radius: 8px;
+      padding: 18px 16px;
+      border-left: 3px solid var(--green-light);
+    }
+
+    .type-card .num {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: var(--green-sage);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .type-card .name {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--green-deep);
+    }
+
+    .type-card .hint {
+      font-size: 11px;
+      color: var(--text-light);
+      margin-top: 6px;
+      line-height: 1.6;
+    }
+
+    /* CTAセクション */
+    .cta-section {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 52px 28px 60px;
+      text-align: center;
+    }
+
+    .cta-note {
+      font-size: 12px;
+      color: var(--text-light);
+      margin-bottom: 24px;
+      letter-spacing: 0.05em;
+    }
+
+    .start-btn {
+      display: inline-block;
+      background: var(--terracotta);
+      color: var(--white);
+      font-family: 'Shippori Mincho', serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      padding: 18px 52px;
+      border-radius: 40px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      box-shadow: 0 4px 16px rgba(196,113,74,0.25);
+    }
+
+    .start-btn:hover {
+      background: #b05e39;
+      transform: translateY(-1px);
+    }
+
+    .start-sub {
+      font-size: 12px;
+      color: var(--text-light);
+      margin-top: 16px;
+    }
+
+    /* フッター */
+    footer {
+      text-align: center;
+      padding: 28px 24px;
+      border-top: 1px solid var(--parchment);
+      font-size: 12px;
+      color: var(--text-light);
+      letter-spacing: 0.1em;
+    }
+
+    /* 葉っぱ装飾 */
+    .leaf {
+      color: var(--green-light);
+      font-size: 20px;
+      margin-bottom: 16px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <span class="logo">野のか / NONOKA</span>
+  </header>
+
+  <section class="hero">
+    <span class="hero-eyebrow">🌿 投稿ブロック診断</span>
+    <h1 class="hero-title">
+      <em>なぜ、私は</em>
+      投稿できないんだろう？
+    </h1>
+    <div class="hero-divider"></div>
+    <div class="hero-lead">
+      <p>今日も下書きのまま、終わった。<br>「また投稿できなかった」と自分を責めていませんか？</p>
+      <p>投稿できない理由は、努力不足でも<br>やる気の問題でもありません。</p>
+      <p>書けない人には、<strong>4つのタイプ</strong>があります。<br>タイプによって、必要な処方箋がまったく違います。</p>
+    </div>
+  </section>
+
+  <section class="types-preview">
+    <div class="types-preview-inner">
+      <span class="section-label">4 TYPES</span>
+      <div class="types-grid">
+        <div class="type-card">
+          <span class="num">TYPE 01</span>
+          <div class="name">完璧主義タイプ</div>
+          <div class="hint">完成度が気になって<br>投稿ボタンが押せない</div>
+        </div>
+        <div class="type-card">
+          <span class="num">TYPE 02</span>
+          <div class="name">反応恐怖タイプ</div>
+          <div class="hint">いいねがなかったら<br>と思うと怖くなる</div>
+        </div>
+        <div class="type-card">
+          <span class="num">TYPE 03</span>
+          <div class="name">比較疲れタイプ</div>
+          <div class="hint">すごい人ばかり見て<br>自分が霞んで見える</div>
+        </div>
+        <div class="type-card">
+          <span class="num">TYPE 04</span>
+          <div class="name">自分喪失タイプ</div>
+          <div class="hint">そもそも何を発信<br>したいかわからない</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <span class="leaf">🌱</span>
+    <p class="cta-note">5つの質問に答えるだけ。所要時間 約1分。</p>
+    <a href="quiz.html" class="start-btn">診断をはじめる</a>
+    <p class="start-sub">登録不要・完全無料</p>
+  </section>
+
+  <footer>
+    <p>© 野のか / NONOKA — 思考整理セッション・Webデザイン</p>
+  </footer>
+
+</body>
+</html>
